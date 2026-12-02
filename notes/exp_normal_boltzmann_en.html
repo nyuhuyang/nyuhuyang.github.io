@@ -1708,11 +1708,71 @@ line-height: inherit !important;
 }
 </style>
 <p>Abstract</p>
-<p>Given the support and a reference measure, the maximum entropy
-principle determines a distribution from the available constraints.
-Fixing the mean, the mean logarithm, the mean and variance, or the mean
-energy yields the exponential, power-law, normal, or Boltzmann
-distribution, respectively.</p>
+<p><strong>the exponential, power-law, normal, and Boltzmann
+distributions are not four separate distributions, but four
+manifestations of one and the same principle (maximum entropy) under
+different constraints.</strong></p>
+<p><span class="math display">\[\text{Maximize } H = -\!\int p(x)\ln
+p(x)\,dx \quad \text{subject to constraints} \quad \Longrightarrow \quad
+p(x) \propto e^{-\lambda\, f(x)}\]</span></p>
+<p>Substitute four different <span class="math inline">\(f(x)\)</span>
+into that single equation, and the four distributions drop out one after
+another:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Distribution</th>
+<th align="left">Constrained quantity <span class="math inline">\(f(x)\)</span></th>
+<th align="left">Analytic form (<span class="math inline">\(e^{-\lambda
+f(x)}\)</span> <span class="math inline">\(\xrightarrow{\text{normalize}}\)</span> <span class="math inline">\(p(x)\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Exponential</strong></td>
+<td align="left"><span class="math inline">\(x\)</span> — the mean
+(<span class="math inline">\(x \ge 0\)</span>)</td>
+<td align="left"><span class="math inline">\(e^{-\lambda x} \;\to\;
+\lambda e^{-\lambda x}\)</span></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Power law / Pareto</strong></td>
+<td align="left"><span class="math inline">\(\ln x\)</span> — the
+geometric mean (<span class="math inline">\(x \ge
+x_{\min}\)</span>)</td>
+<td align="left"><span class="math inline">\(e^{-\lambda \ln x} =
+x^{-\lambda} \;\to\;
+(\lambda-1)\,x_{\min}^{\lambda-1}\,x^{-\lambda}\)</span></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Normal</strong></td>
+<td align="left"><span class="math inline">\(x,\ x^2\)</span> — mean and
+variance</td>
+<td align="left"><span class="math inline">\(e^{-\lambda_1 x-\lambda_2
+x^2} \;\to\;
+\dfrac{1}{\sqrt{2\pi}\,\sigma}\,e^{-(x-\mu)^2/2\sigma^2}\)</span></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Boltzmann</strong></td>
+<td align="left"><span class="math inline">\(E(x)\)</span> — energy</td>
+<td align="left"><span class="math inline">\(e^{-\lambda E(x)} \;\to\;
+\dfrac{1}{Z}\,e^{-E(x)/k_BT}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The second row is worth a stare: <span class="math inline">\(e^{-\lambda\ln x}\)</span> <em>is</em> <span class="math inline">\(x^{-\lambda}\)</span>—<strong>switch the
+constraint from “the mean of <span class="math inline">\(x\)</span>” to
+“the mean of <span class="math inline">\(\ln x\)</span>”, and the
+exponential turns into a power law on the spot</strong>. Likewise,
+adding an <span class="math inline">\(x^2\)</span> term in the third row
+completes the square into a Gaussian, and reading <span class="math inline">\(\lambda\)</span> as <span class="math inline">\(1/k_BT\)</span> in the fourth row gives the
+physicist’s Boltzmann factor. There is no leap between the four
+distributions—only one substitution of <span class="math inline">\(f(x)\)</span>.</p>
 <div role="navigation" aria-label="Table of contents">
 <p>Table of contents</p>
 <ol style="list-style-type: decimal">
