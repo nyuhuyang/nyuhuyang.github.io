@@ -1706,61 +1706,28 @@ color: inherit !important;
 line-height: inherit !important;
 }
 </style>
-<p>本文的核心论点：<strong>指数分布、幂律分布、正态分布、玻尔兹曼分布不是四个独立的分布，而是同一个原理（最大熵）在不同约束下的四种表现。</strong></p>
-<p><span class="math display">\[\text{最大化 } H = -\!\int p(x)\ln
-p(x)\,dx \quad \text{subject to constraints} \quad \Longrightarrow \quad
-p(x) \propto e^{-\lambda\, f(x)}\]</span></p>
-<p>把四个 <span class="math inline">\(f(x)\)</span>
-代进这一个式子，四个分布就依次掉出来：</p>
-<table>
-<colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th align="left">分布</th>
-<th align="left">约束的量 <span class="math inline">\(f(x)\)</span></th>
-<th align="left">解析形式（<span class="math inline">\(e^{-\lambda
-f(x)}\)</span> <span class="math inline">\(\xrightarrow{\text{归一化}}\)</span> <span class="math inline">\(p(x)\)</span>）</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left"><strong>指数分布</strong></td>
-<td align="left"><span class="math inline">\(x\)</span> —— 均值（<span class="math inline">\(x \ge 0\)</span>）</td>
-<td align="left"><span class="math inline">\(e^{-\lambda x} \;\to\;
-\lambda e^{-\lambda x}\)</span></td>
-</tr>
-<tr class="even">
-<td align="left"><strong>幂律 / Pareto</strong></td>
-<td align="left"><span class="math inline">\(\ln x\)</span> ——
-几何均值（<span class="math inline">\(x \ge x_{\min}\)</span>）</td>
-<td align="left"><span class="math inline">\(e^{-\lambda \ln x} =
-x^{-\lambda} \;\to\;
-(\lambda-1)\,x_{\min}^{\lambda-1}\,x^{-\lambda}\)</span></td>
-</tr>
-<tr class="odd">
-<td align="left"><strong>正态分布</strong></td>
-<td align="left"><span class="math inline">\(x,\ x^2\)</span> ——
-均值与方差</td>
-<td align="left"><span class="math inline">\(e^{-\lambda_1 x-\lambda_2
-x^2} \;\to\;
-\dfrac{1}{\sqrt{2\pi}\,\sigma}\,e^{-(x-\mu)^2/2\sigma^2}\)</span></td>
-</tr>
-<tr class="even">
-<td align="left"><strong>玻尔兹曼分布</strong></td>
-<td align="left"><span class="math inline">\(E(x)\)</span> —— 能量</td>
-<td align="left"><span class="math inline">\(e^{-\lambda E(x)} \;\to\;
-\dfrac{1}{Z}\,e^{-E(x)/k_BT}\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>第二行值得盯一眼：<span class="math inline">\(e^{-\lambda\ln
-x}\)</span> 就是 <span class="math inline">\(x^{-\lambda}\)</span>——<strong>把约束从”<span class="math inline">\(x\)</span> 的均值”换成”<span class="math inline">\(\ln x\)</span>
-的均值”，指数分布当场变成幂律</strong>。同理第三行多加一个 <span class="math inline">\(x^2\)</span> 就配出高斯的平方项，第四行把 <span class="math inline">\(\lambda\)</span> 认成 <span class="math inline">\(1/k_BT\)</span>
-就是物理学家的玻尔兹曼因子。四个分布之间没有跨越，只有 <span class="math inline">\(f(x)\)</span> 换了一次。</p>
+<p>摘要</p>
+<p>给定取值范围和参照测度，最大熵原理可从已知约束推导出分布。约束均值、对数均值、均值与方差或平均能量，分别得到指数、幂律、正态或玻尔兹曼分布。</p>
+<div role="navigation" aria-label="章节目录">
+<p>章节目录</p>
+<ol style="list-style-type: decimal">
+<li><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%80%E5%A4%A7%E7%86%B5">为什么是最大熵？</a></li>
+<li><a href="#%E7%86%B5%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E8%BF%99%E4%BA%9B%E5%88%86%E5%B8%83%E8%80%8C%E4%B8%8D%E6%98%AF%E5%88%AB%E7%9A%84">熵：为什么是这些分布，而不是别的？</a></li>
+<li><a href="#%E6%8C%87%E6%95%B0%E5%88%86%E5%B8%83-%E6%9C%80%E5%A4%A7%E7%86%B5-%E9%9D%9E%E8%B4%9F-%E5%9D%87%E5%80%BC%E7%BA%A6%E6%9D%9F">指数分布
+= 最大熵 + 非负 + 均值约束</a></li>
+<li><a href="#%E5%B9%82%E5%BE%8B%E5%88%86%E5%B8%83-%E6%9C%80%E5%A4%A7%E7%86%B5-%E5%AF%B9%E6%95%B0%E5%9D%87%E5%80%BC%E7%BA%A6%E6%9D%9F">幂律分布
+= 最大熵 + 对数均值约束</a></li>
+<li><a href="#%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83-%E6%9C%80%E5%A4%A7%E7%86%B5-%E5%9D%87%E5%80%BC-%E6%96%B9%E5%B7%AE%E7%BA%A6%E6%9D%9F">正态分布
+= 最大熵 + 均值 + 方差约束</a></li>
+<li><a href="#%E7%8E%BB%E5%B0%94%E5%85%B9%E6%9B%BC%E5%88%86%E5%B8%83-%E6%9C%80%E5%A4%A7%E7%86%B5-%E8%83%BD%E9%87%8F%E7%BA%A6%E6%9D%9F">玻尔兹曼分布
+= 最大熵 + 能量约束</a></li>
+<li><a href="#%E7%BB%9F%E4%B8%80%E5%9B%BE%E6%99%AF%E6%8C%87%E6%95%B0%E6%97%8F%E4%B8%8E-p-propto-e-lambda-fx">统一图景：指数族与
+<span class="math inline">\(p \propto e^{-\lambda
+f(x)}\)</span></a></li>
+<li><a href="#%E5%85%A8%E6%96%87%E6%80%BB%E7%BB%93">全文总结</a></li>
+</ol>
+<p><a href="#bibliography">参考文献</a></p>
+</div>
 <hr />
 <div id="为什么是最大熵" class="section level1" number="1">
 <h1><span class="header-section-number">1</span> 为什么是最大熵？</h1>
@@ -5060,6 +5027,9 @@ Biology.”</span> <em>Science</em> 276 (5309): 122–26. <a href="https://doi.o
 <script>
 // 运行时注入 giscus：URL 写在 JS 字符串里，pandoc 的 --self-contained 不会把它内联成 data: URI
 (function () {
+  // ponytail: thread key = page file name (maxent keeps its original key); renaming a published note orphans its comments
+  var stem = location.pathname.split("/").pop().replace(/\.html$/, "");
+  var term = stem.indexOf("exp_normal_boltzmann_") === 0 ? stem.replace("exp_normal_boltzmann_", "maxent-") : stem;
   var cfg = {
     "src":                    "https://giscus.app/client.js",
     "data-repo":              "nyuhuyang/nyuhuyang.github.io",
@@ -5067,7 +5037,7 @@ Biology.”</span> <em>Science</em> 276 (5309): 122–26. <a href="https://doi.o
     "data-category":          "Q&A",
     "data-category-id":       "DIC_kwDOTNsp0c4DDltY",
     "data-mapping":           "specific",
-    "data-term":              "maxent-zh",
+    "data-term":              term,
     "data-strict":            "1",
     "data-reactions-enabled": "1",
     "data-emit-metadata":     "0",
