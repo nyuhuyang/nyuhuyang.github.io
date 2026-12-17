@@ -4,6 +4,7 @@ Personal learning notes, published at <https://nyuhuyang.github.io/>.
 
 - `index.html` — homepage (note list)
 - `notes/` — knitted R Markdown HTML files; images in `notes/<note>_files/`, shared CSS/JS in `notes/assets/`
+- `src/` — the R Markdown sources of the notes (each note links to its own file)
 - `tools/externalize.py` — moves inlined images/CSS/JS of a knitted page into those folders
 
 ## Publishing workflow

@@ -1,0 +1,36 @@
+<hr style="margin-top:3rem;">
+<h2 id="留言与讨论">留言与讨论</h2>
+<p style="color:#4b5563;font-size:1.15em;line-height:1.7;">
+读到不清楚、觉得有错、或想到别的例子，都欢迎在下面留言（用 GitHub 账号登录即可）。
+留言支持 Markdown、代码块和 <code>$LaTeX$</code> 公式。
+</p>
+<div id="giscus-container"></div>
+<script>
+// 运行时注入 giscus：URL 写在 JS 字符串里，pandoc 的 --self-contained 不会把它内联成 data: URI
+(function () {
+  // ponytail: thread key = page file name (maxent keeps its original key); renaming a published note orphans its comments
+  var stem = location.pathname.split("/").pop().replace(/\.html$/, "");
+  var term = stem.indexOf("exp_normal_boltzmann_") === 0 ? stem.replace("exp_normal_boltzmann_", "maxent-") : stem;
+  var cfg = {
+    "src":                    "https://giscus.app/client.js",
+    "data-repo":              "nyuhuyang/nyuhuyang.github.io",
+    "data-repo-id":           "R_kgDOTNsp0Q",
+    "data-category":          "Q&A",
+    "data-category-id":       "DIC_kwDOTNsp0c4DDltY",
+    "data-mapping":           "specific",
+    "data-term":              term,
+    "data-strict":            "1",
+    "data-reactions-enabled": "1",
+    "data-emit-metadata":     "0",
+    "data-input-position":    "top",
+    "data-theme":             "light",
+    "data-lang":              "zh-CN",
+    "data-loading":           "lazy",
+    "crossorigin":            "anonymous"
+  };
+  var s = document.createElement("script");
+  for (var k in cfg) { s.setAttribute(k, cfg[k]); }
+  s.async = true;
+  document.getElementById("giscus-container").appendChild(s);
+})();
+</script>
