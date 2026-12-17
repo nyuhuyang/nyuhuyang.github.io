@@ -1,7 +1,7 @@
 ---
 title: "Bridging Studies and Follow-on Companion Diagnostics (CDx): Concepts, Formulas, and an End-to-End Worked Example"
 author: "Dr. Yang Hu"
-date: "First published 2026-08-25 · Updated `r format(Sys.Date())`"
+date: "First published 2026-08-25 · Updated 2026-12-02"
 bibliography: ../shared/bridging-study.bib
 link-citations: true
 output:
@@ -1865,6 +1865,6 @@ ft_show(data.frame(
 
 ***
 
-*Author: Dr. Yang Hu | First published 2026-08-25 · Updated `r format(Sys.Date())`*
+*Author: Dr. Yang Hu | First published 2026-08-25 · Updated 2026-12-02*
 
 *Code: [bridging-study_en.Rmd](https://github.com/nyuhuyang/nyuhuyang.github.io/blob/master/src/notes/bridging-study_en.Rmd), the R Markdown source that computes every number and figure on this page.*

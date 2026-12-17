@@ -1,7 +1,7 @@
 ---
 title: "桥接研究（Bridging Study）与后续伴随诊断（Follow-on CDx）：概念、公式与全流程算例"
 author: "胡杨博士"
-date: "首次发布 2026-08-25 · 更新 `r format(Sys.Date())`"
+date: "首次发布 2026-08-25 · 更新 2026-12-02"
 bibliography: ../shared/bridging-study.bib
 link-citations: true
 output:
@@ -1852,6 +1852,6 @@ ft_show(data.frame(
 
 ---
 
-*作者：胡杨博士 ｜ 首次发布 2026-08-25 · 更新 `r format(Sys.Date())`*
+*作者：胡杨博士 ｜ 首次发布 2026-08-25 · 更新 2026-12-02*
 
 *代码：[bridging-study_zh.Rmd](https://github.com/nyuhuyang/nyuhuyang.github.io/blob/master/src/notes/bridging-study_zh.Rmd)，本页每个数字、每张图的 R Markdown 源码。*
